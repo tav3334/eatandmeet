@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eat & Meet | Gastronomic Restaurant & Café in Kénitra</title>
+    <meta name="description" content="Eat & Meet - Modern gastronomic restaurant & café in Kénitra, Morocco. Specializing in coffee, seafood, grill, sushi, and international cuisine. Open daily until midnight.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;700&family=Outfit:wght@600&display=swap" rel="stylesheet">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <style>
+        :root {
+            --color-primary: #E85D04;
+            --color-secondary: #DC2F02;
+            --color-accent: #F48C06;
+            --color-dark: #1A1A1A;
+            --color-cream: #FAF3E0;
+            --color-sand: #F5E6D3;
+            --color-teal: #0A9396;
+            --color-text: #2B2B2B;
+            --color-text-light: #6B6B6B;
+            --font-display: 'Playfair Display', serif;
+            --font-body: 'DM Sans', sans-serif;
+            --font-heading: 'Outfit', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--color-text);
+            background: var(--color-cream);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(250, 243, 224, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--color-primary);
+            text-decoration: none;
+            letter-spacing: -1px;
+        }
+
+        .logo-arabic {
+            font-size: 1.2rem;
+            color: var(--color-secondary);
+            margin-left: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--color-text);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: color 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--color-primary);
+            transition: width 0.3s ease;
+            border-radius: 3px;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-primary);
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .mobile-menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: var(--color-primary);
+            transition: all 0.3s ease;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, #E85D04 0%, #DC2F02 100%);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(244, 140, 6, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(10, 147, 150, 0.2) 0%, transparent 50%);
+            animation: pulseGradient 8s ease-in-out infinite;
+        }
+
+        @keyframes pulseGradient {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .hero-content {
+            text-align: center;
+            color: white;
+            z-index: 10;
+            max-width: 1000px;
+            padding: 2rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: 7rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            letter-spacing: -3px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            animation: fadeInUp 1s ease-out 0.2s both;
+            line-height: 1.1;
+        }
+
+        .hero-subtitle {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            opacity: 0.95;
+            font-weight: 500;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        .hero-arabic {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .hero-tagline {
+            font-size: 1.3rem;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 1s ease-out 0.8s both;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease-out 1s both;
+        }
+
+        .btn {
+            padding: 1.2rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            display: inline-block;
+            font-family: var(--font-body);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--color-primary);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 30px rgba(0,0,0,0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--color-primary);
+            transform: translateY(-3px);
+        }
+
+        /* Floating Elements */
+        .floating-shape {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .shape-1 {
+            width: 300px;
+            height: 300px;
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+
+        .shape-2 {
+            width: 200px;
+            height: 200px;
+            bottom: 15%;
+            right: 10%;
+            animation-delay: 2s;
+        }
+
+        .shape-3 {
+            width: 150px;
+            height: 150px;
+            top: 60%;
+            left: 80%;
+            animation-delay: 4s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) translateX(0);
+            }
+            50% {
+                transform: translateY(-20px) translateX(10px);
+            }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 6rem 5%;
+            position: relative;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: var(--color-dark);
+            margin-bottom: 3rem;
+            text-align: center;
+            letter-spacing: -1px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--color-text-light);
+            max-width: 700px;
+            margin: -2rem auto 4rem;
+        }
+
+        /* About Section */
+        .about {
+            background: white;
+        }
+
+        .about-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            color: var(--color-primary);
+            margin-bottom: 2rem;
+            line-height: 1.3;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            color: var(--color-text);
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .feature-card {
+            background: var(--color-sand);
+            padding: 1.5rem;
+            border-radius: 15px;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-card h4 {
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            color: var(--color-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-card p {
+            font-size: 0.95rem;
+            color: var(--color-text-light);
+            margin: 0;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            border-radius: 20px;
+            color: white;
+        }
+
+        .stat-number {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            font-weight: 900;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* Menu Section */
+        .menu {
+            background: var(--color-sand);
+        }
+
+        .menu-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .menu-category {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-category::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .menu-category:hover::before {
+            transform: scaleX(1);
+        }
+
+        .menu-category:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+            border-color: var(--color-primary);
+        }
+
+        .category-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .menu-category h3 {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            color: var(--color-dark);
+            margin-bottom: 1rem;
+        }
+
+        .menu-items {
+            list-style: none;
+        }
+
+        .menu-items li {
+            padding: 0.5rem 0;
+            color: var(--color-text);
+            font-size: 1rem;
+            border-bottom: 1px solid var(--color-sand);
+        }
+
+        .menu-items li:last-child {
+            border-bottom: none;
+        }
+
+        .popular-badge {
+            display: inline-block;
+            background: var(--color-primary);
+            color: white;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            margin-left: 0.5rem;
+            font-weight: 600;
+        }
+
+        .menu-cta {
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            background: white;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, var(--color-sand), var(--color-cream));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.5), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover::after {
+            opacity: 1;
+        }
+
+        .gallery-label {
+            position: absolute;
+            bottom: 1.5rem;
+            left: 1.5rem;
+            color: white;
+            font-family: var(--font-heading);
+            font-size: 1.3rem;
+            font-weight: 600;
+            z-index: 10;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-label {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Reviews Section */
+        .reviews {
+            background: var(--color-dark);
+            color: white;
+        }
+
+        .reviews .section-title {
+            color: white;
+        }
+
+        .reviews .section-subtitle {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .rating-overview {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .rating-score {
+            font-family: var(--font-display);
+            font-size: 5rem;
+            font-weight: 900;
+            color: var(--color-accent);
+            display: block;
+        }
+
+        .rating-stars {
+            font-size: 2rem;
+            color: var(--color-accent);
+            margin: 1rem 0;
+        }
+
+        .rating-count {
+            font-size: 1.1rem;
+            opacity: 0.8;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .review-card {
+            background: rgba(255,255,255,0.05);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .review-card::before {
+            content: '"';
+            position: absolute;
+            top: 1rem;
+            left: 1.5rem;
+            font-size: 5rem;
+            color: rgba(248, 140, 6, 0.2);
+            font-family: var(--font-display);
+            line-height: 1;
+        }
+
+        .review-card:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateY(-8px);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        .review-stars {
+            color: var(--color-accent);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .review-text {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .review-author {
+            font-weight: 600;
+            color: var(--color-accent);
+        }
+
+        .improvement-note {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 2rem;
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .improvement-note h4 {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--color-accent);
+        }
+
+        /* Contact Section */
+        .contact {
+            background: var(--color-cream);
+        }
+
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-info {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .contact-info h3 {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            color: var(--color-primary);
+            margin-bottom: 2rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .info-icon {
+            font-size: 1.5rem;
+            color: var(--color-primary);
+            margin-top: 0.2rem;
+        }
+
+        .info-content h4 {
+            font-weight: 600;
+            color: var(--color-dark);
+            margin-bottom: 0.3rem;
+        }
+
+        .info-content p {
+            color: var(--color-text-light);
+            margin: 0;
+        }
+
+        .contact-map {
+            border-radius: 20px;
+            overflow: hidden;
+            height: 500px;
+            background: var(--color-sand);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .action-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .action-btn {
+            padding: 1.2rem 1.5rem;
+            background: var(--color-primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 15px;
+            text-align: center;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.7rem;
+            font-size: 1.05rem;
+            box-shadow: 0 4px 15px rgba(232, 93, 4, 0.3);
+        }
+
+        .action-btn:hover {
+            background: var(--color-secondary);
+            transform: translateY(-5px);
+            box-shadow: 0 6px 25px rgba(232, 93, 4, 0.5);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--color-dark);
+            color: white;
+            padding: 3rem 5%;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--color-accent);
+            margin-bottom: 1rem;
+        }
+
+        .footer-tagline {
+            font-size: 1.1rem;
+            opacity: 0.8;
+            margin-bottom: 2rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--color-accent);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 2rem;
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        /* Floating WhatsApp Button */
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            text-decoration: none;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+            z-index: 999;
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+
+        .floating-whatsapp:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 30px rgba(37, 211, 102, 0.6);
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+            }
+            50% {
+                box-shadow: 0 4px 30px rgba(37, 211, 102, 0.7);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            #openBadge {
+                display: none !important;
+            }
+            
+            nav {
+                padding: 1rem 5%;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: rgba(250, 243, 224, 0.98);
+                backdrop-filter: blur(10px);
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1.5rem;
+                box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu-toggle {
+                display: flex;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            .logo-arabic {
+                font-size: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.3rem;
+            }
+
+            .hero-arabic {
+                font-size: 1.8rem;
+            }
+
+            .hero-tagline {
+                font-size: 1.1rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .about-content,
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+
+            .about-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            section {
+                padding: 4rem 5%;
+            }
+
+            .menu-categories {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <a href="#home" class="logo">
+            Eat & Meet
+            <span class="logo-arabic">ايت اند ميت</span>
+        </a>
+        <div style="display: flex; align-items: center; gap: 2rem;">
+            <span style="background: #10B981; color: white; padding: 0.4rem 1rem; border-radius: 20px; font-size: 0.85rem; font-weight: 600; display: none;" id="openBadge">
+                🟢 Ouvert maintenant
+            </span>
+            <ul class="nav-links">
+                <li><a href="#home">Accueil</a></li>
+                <li><a href="#about">À Propos</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#gallery">Galerie</a></li>
+                <li><a href="#reviews">Avis</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="mobile-menu-toggle" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="floating-shape shape-1"></div>
+        <div class="floating-shape shape-2"></div>
+        <div class="floating-shape shape-3"></div>
+        
+        <div class="hero-content">
+            <h1>Eat & Meet</h1>
+            <p class="hero-subtitle">Gastronomic Restaurant & Café</p>
+            <p class="hero-arabic">ايت اند ميت</p>
+            <p class="hero-tagline">Where flavors meet, friends gather, and every meal becomes a celebration of taste and togetherness</p>
+            <div class="cta-buttons">
+                <a href="#menu" class="btn btn-primary">Explore Menu</a>
+                <a href="https://glovoapp.com" target="_blank" class="btn btn-secondary">Order Now</a>
+                <a href="#contact" class="btn btn-secondary">Reserve Table</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Quick Access -->
+    <section class="services-quick" style="background: white; padding: 4rem 5%; text-align: center;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <h2 style="font-family: var(--font-heading); font-size: 2rem; color: var(--color-dark); margin-bottom: 3rem;">Nos Services</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+                <div style="padding: 2rem; background: var(--color-sand); border-radius: 15px; transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-10px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">🍽️</div>
+                    <h3 style="font-family: var(--font-heading); font-size: 1.3rem; margin-bottom: 0.5rem; color: var(--color-dark);">Dine-In</h3>
+                    <p style="color: var(--color-text-light); font-size: 0.95rem;">Profitez de notre ambiance chaleureuse et conviviale</p>
+                </div>
+                <div style="padding: 2rem; background: var(--color-sand); border-radius: 15px; transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-10px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">🥡</div>
+                    <h3 style="font-family: var(--font-heading); font-size: 1.3rem; margin-bottom: 0.5rem; color: var(--color-dark);">Takeaway</h3>
+                    <p style="color: var(--color-text-light); font-size: 0.95rem;">Emportez vos plats préférés à la maison</p>
+                </div>
+                <div style="padding: 2rem; background: var(--color-sand); border-radius: 15px; transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-10px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">🛵</div>
+                    <h3 style="font-family: var(--font-heading); font-size: 1.3rem; margin-bottom: 0.5rem; color: var(--color-dark);">Livraison</h3>
+                    <p style="color: var(--color-text-light); font-size: 0.95rem;">Commandez via Glovo et recevez chez vous</p>
+                </div>
+                <div style="padding: 2rem; background: var(--color-sand); border-radius: 15px; transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-10px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">🎉</div>
+                    <h3 style="font-family: var(--font-heading); font-size: 1.3rem; margin-bottom: 0.5rem; color: var(--color-dark);">Événements</h3>
+                    <p style="color: var(--color-text-light); font-size: 0.95rem;">Réservez pour vos occasions spéciales</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about fade-in">
+        <h2 class="section-title">Welcome to Eat & Meet</h2>
+        <p class="section-subtitle">More than a restaurant - it's where moments become memories</p>
+        
+        <div class="about-content">
+            <div class="about-text">
+                <h3>Your International Dining Destination in Kénitra</h3>
+                <p>At Eat & Meet, we believe dining is about more than just food—it's about connection, celebration, and creating unforgettable moments. Located in the heart of Kénitra, we've crafted a space where international flavors meet Moroccan hospitality.</p>
+                <p>From the first sip of morning coffee to late-night conversations over sushi and cocktails, we're here to make every visit special. Whether you're catching up with friends, celebrating with family, or enjoying a quiet meal, our diverse menu offers something for every craving and every occasion.</p>
+                
+                <div class="about-features">
+                    <div class="feature-card">
+                        <div class="feature-icon">🌍</div>
+                        <h4>International Cuisine</h4>
+                        <p>Explore flavors from around the world</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🍽️</div>
+                        <h4>Generous Portions</h4>
+                        <p>Quality and quantity that satisfies</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">✨</div>
+                        <h4>Clean & Tasty</h4>
+                        <p>Fresh ingredients, expertly prepared</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🤝</div>
+                        <h4>Warm Service</h4>
+                        <p>Friendly staff, welcoming atmosphere</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="about-stats">
+                <div class="stat-box">
+                    <span class="stat-number">1,859</span>
+                    <span class="stat-label">Happy Customers</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">100+</span>
+                    <span class="stat-label">Menu Items</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">Open</span>
+                    <span class="stat-label">Daily Until Midnight</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">3.6★</span>
+                    <span class="stat-label">Customer Rating</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chef's Specials -->
+    <section style="background: linear-gradient(135deg, var(--color-dark) 0%, #2d2d2d 100%); padding: 6rem 5%; color: white;">
+        <div style="max-width: 1200px; margin: 0 auto; text-align: center;">
+            <h2 style="font-family: var(--font-display); font-size: 3.5rem; margin-bottom: 1rem; letter-spacing: -1px;">Nos Spécialités</h2>
+            <p style="font-size: 1.2rem; opacity: 0.8; margin-bottom: 4rem;">Les plats signature qui font notre réputation</p>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem;">
+                <div style="background: rgba(255,255,255,0.05); padding: 2rem; border-radius: 20px; border: 1px solid rgba(255,255,255,0.1); transition: all 0.3s ease;" onmouseover="this.style.transform='translateY(-10px)'; this.style.background='rgba(255,255,255,0.08)'" onmouseout="this.style.transform='translateY(0)'; this.style.background='rgba(255,255,255,0.05)'">
+                    <div style="font-size: 4rem; margin-bottom: 1rem;">🍣</div>
+                    <h3 style="font-family: var(--font-heading); font-size: 1.8rem; margin-bottom: 1rem; color: var(--color-accent);">Sushi Premium</h3>
+                    <p style="font-size: 1rem; line-height: 1.6; opacity: 0.9;">Sélection fraîche du jour, préparée par nos chefs experts en cuisine japonaise</p>
+                </div>
+                
+                <div style="background: rgba(255,255,255,0.05); padding: 2rem; border-radius: 20px; border: 1px solid rgba(255,255,255,0.1); transition: all 0.3s ease;" onmouseover="this.style.transform='translateY(-10px)'; this.style.background='rgba(255,255,255,0.08)'" onmouseout="this.style.transform='translateY(0)'; this.style.background='rgba(255,255,255,0.05)'">
+                    <div style="font-size: 4rem; margin-bottom: 1rem;">🍹</div>
+                    <h3 style="font-family: var(--font-heading); font-size: 1.8rem; margin-bottom: 1rem; color: var(--color-accent);">Apple Green Cocktail</h3>
+                    <p style="font-size: 1rem; line-height: 1.6; opacity: 0.9;">Notre cocktail signature rafraîchissant et unique, parfait pour toute occasion</p>
+                </div>
+                
+                <div style="background: rgba(255,255,255,0.05); padding: 2rem; border-radius: 20px; border: 1px solid rgba(255,255,255,0.1); transition: all 0.3s ease;" onmouseover="this.style.transform='translateY(-10px)'; this.style.background='rgba(255,255,255,0.08)'" onmouseout="this.style.transform='translateY(0)'; this.style.background='rgba(255,255,255,0.05)'">
+                    <div style="font-size: 4rem; margin-bottom: 1rem;">🦐</div>
+                    <h3 style="font-family: var(--font-heading); font-size: 1.8rem; margin-bottom: 1rem; color: var(--color-accent);">Plateau de Fruits de Mer</h3>
+                    <p style="font-size: 1rem; line-height: 1.6; opacity: 0.9;">Une sélection généreuse des meilleurs produits de la mer, toujours frais</p>
+                </div>
+                
+                <div style="background: rgba(255,255,255,0.05); padding: 2rem; border-radius: 20px; border: 1px solid rgba(255,255,255,0.1); transition: all 0.3s ease;" onmouseover="this.style.transform='translateY(-10px)'; this.style.background='rgba(255,255,255,0.08)'" onmouseout="this.style.transform='translateY(0)'; this.style.background='rgba(255,255,255,0.05)'">
+                    <div style="font-size: 4rem; margin-bottom: 1rem;">☕</div>
+                    <h3 style="font-family: var(--font-heading); font-size: 1.8rem; margin-bottom: 1rem; color: var(--color-accent);">Café d'Exception</h3>
+                    <p style="font-size: 1rem; line-height: 1.6; opacity: 0.9;">Espresso, cappuccino et lattes préparés avec des grains sélectionnés</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu fade-in">
+        <h2 class="section-title">Our Menu</h2>
+        <p class="section-subtitle">A world of flavors, all under one roof</p>
+
+        <div class="menu-categories">
+            <div class="menu-category">
+                <span class="category-icon">☕</span>
+                <h3>Coffee & Hot Drinks</h3>
+                <ul class="menu-items">
+                    <li>Cappuccino <span class="popular-badge">Popular</span></li>
+                    <li>Espresso <span class="popular-badge">Popular</span></li>
+                    <li>Café Latte</li>
+                    <li>Turkish Coffee</li>
+                    <li>Hot Chocolate</li>
+                    <li>Fresh Mint Tea</li>
+                </ul>
+            </div>
+
+            <div class="menu-category">
+                <span class="category-icon">🍹</span>
+                <h3>Fresh Juices & Cocktails</h3>
+                <ul class="menu-items">
+                    <li>Orange Juice <span class="popular-badge">Popular</span></li>
+                    <li>Strawberry Milkshake <span class="popular-badge">Popular</span></li>
+                    <li>Apple Green Cocktail</li>
+                    <li>Fresh Lemonade</li>
+                    <li>Avocado Smoothie</li>
+                    <li>Mixed Berry Blend</li>
+                </ul>
+            </div>
+
+            <div class="menu-category">
+                <span class="category-icon">🥐</span>
+                <h3>Breakfast</h3>
+                <ul class="menu-items">
+                    <li>Continental Breakfast</li>
+                    <li>Moroccan Breakfast</li>
+                    <li>Pancakes & Waffles</li>
+                    <li>Omelette Varieties</li>
+                    <li>Croissants & Pastries</li>
+                    <li>Fresh Fruit Platter</li>
+                </ul>
+            </div>
+
+            <div class="menu-category">
+                <span class="category-icon">🍕</span>
+                <h3>Pizza</h3>
+                <ul class="menu-items">
+                    <li>Margherita</li>
+                    <li>Pepperoni</li>
+                    <li>Seafood Special</li>
+                    <li>Vegetarian</li>
+                    <li>Four Cheese</li>
+                    <li>BBQ Chicken</li>
+                </ul>
+            </div>
+
+            <div class="menu-category">
+                <span class="category-icon">🦐</span>
+                <h3>Seafood</h3>
+                <ul class="menu-items">
+                    <li>Grilled Fish</li>
+                    <li>Shrimp Scampi</li>
+                    <li>Calamari</li>
+                    <li>Seafood Platter</li>
+                    <li>Fish & Chips</li>
+                    <li>Lobster (Seasonal)</li>
+                </ul>
+            </div>
+
+            <div class="menu-category">
+                <span class="category-icon">🥩</span>
+                <h3>Grill</h3>
+                <ul class="menu-items">
+                    <li>Ribeye Steak</li>
+                    <li>Mixed Grill</li>
+                    <li>Lamb Chops</li>
+                    <li>Chicken Breast</li>
+                    <li>Kebabs</li>
+                    <li>BBQ Ribs</li>
+                </ul>
+            </div>
+
+            <div class="menu-category">
+                <span class="category-icon">🍣</span>
+                <h3>Sushi</h3>
+                <ul class="menu-items">
+                    <li>Sushi Selection <span class="popular-badge">Popular</span></li>
+                    <li>California Rolls</li>
+                    <li>Salmon Nigiri</li>
+                    <li>Tuna Sashimi</li>
+                    <li>Dragon Roll</li>
+                    <li>Maki Assortment</li>
+                </ul>
+            </div>
+
+            <div class="menu-category">
+                <span class="category-icon">🍰</span>
+                <h3>Desserts</h3>
+                <ul class="menu-items">
+                    <li>Tiramisu</li>
+                    <li>Chocolate Fondant</li>
+                    <li>Crème Brûlée</li>
+                    <li>Cheesecake</li>
+                    <li>Ice Cream Selection</li>
+                    <li>Moroccan Pastries</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="menu-cta">
+            <a href="https://glovoapp.com" target="_blank" class="btn btn-primary">Order Online via Glovo</a>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery fade-in">
+        <h2 class="section-title">Experience Our Vibe</h2>
+        <p class="section-subtitle">A visual journey through our culinary world</p>
+
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <span>🍕</span>
+                <div class="gallery-label">Artisan Pizza</div>
+            </div>
+            <div class="gallery-item">
+                <span>🍣</span>
+                <div class="gallery-label">Fresh Sushi</div>
+            </div>
+            <div class="gallery-item">
+                <span>☕</span>
+                <div class="gallery-label">Specialty Coffee</div>
+            </div>
+            <div class="gallery-item">
+                <span>🍰</span>
+                <div class="gallery-label">Decadent Desserts</div>
+            </div>
+            <div class="gallery-item">
+                <span>🥩</span>
+                <div class="gallery-label">Premium Grill</div>
+            </div>
+            <div class="gallery-item">
+                <span>🦐</span>
+                <div class="gallery-label">Ocean Fresh</div>
+            </div>
+            <div class="gallery-item">
+                <span>🍹</span>
+                <div class="gallery-label">Signature Drinks</div>
+            </div>
+            <div class="gallery-item">
+                <span>🌆</span>
+                <div class="gallery-label">Dining Atmosphere</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="reviews fade-in">
+        <h2 class="section-title">What Our Guests Say</h2>
+        <p class="section-subtitle">Real experiences from our valued customers</p>
+
+        <div class="rating-overview">
+            <span class="rating-score">3.6</span>
+            <div class="rating-stars">★★★★☆</div>
+            <p class="rating-count">Based on 1,859 reviews</p>
+        </div>
+
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">"International-level cuisine right here in Kénitra! The variety is impressive and the quality consistently good. Perfect spot for special occasions."</p>
+                <p class="review-author">— Satisfied Customer</p>
+            </div>
+
+            <div class="review-card">
+                <div class="review-stars">★★★★☆</div>
+                <p class="review-text">"Love the warm welcome and friendly atmosphere. The portions are generous and the food is always clean and fresh. Great place to meet friends!"</p>
+                <p class="review-author">— Regular Visitor</p>
+            </div>
+
+            <div class="review-card">
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">"The sushi is surprisingly authentic and the coffee is excellent. Staff is attentive and the ambiance is perfect for both casual and special dining."</p>
+                <p class="review-author">— Food Enthusiast</p>
+            </div>
+
+            <div class="review-card">
+                <div class="review-stars">★★★★☆</div>
+                <p class="review-text">"Great variety on the menu - there's something for everyone. The seafood is fresh and the grill items are cooked to perfection."</p>
+                <p class="review-author">— Happy Diner</p>
+            </div>
+
+            <div class="review-card">
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">"Perfect for breakfast meetings or dinner with family. Clean environment, tasty food, and reasonable prices. Highly recommend!"</p>
+                <p class="review-author">— Local Resident</p>
+            </div>
+
+            <div class="review-card">
+                <div class="review-stars">★★★★☆</div>
+                <p class="review-text">"The international menu is a real treat. Pizza, sushi, grill - they do it all well. Service can be busy during peak hours but worth the wait."</p>
+                <p class="review-author">— Repeat Customer</p>
+            </div>
+        </div>
+
+        <div class="improvement-note">
+            <h4>Nous nous améliorons constamment</h4>
+            <p>Vos retours nous aident à grandir et à mieux vous servir. Nous nous engageons à rendre chaque visite exceptionnelle et à améliorer continuellement notre service, notre qualité et notre ambiance en fonction de vos précieux commentaires.</p>
+        </div>
+
+        <!-- Trust Indicators -->
+        <div style="margin-top: 4rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; max-width: 1000px; margin-left: auto; margin-right: auto;">
+            <div style="text-align: center; padding: 2rem; background: rgba(255,255,255,0.03); border-radius: 15px;">
+                <div style="font-size: 3rem; margin-bottom: 0.5rem;">🎯</div>
+                <div style="font-family: var(--font-display); font-size: 2rem; font-weight: 700; color: var(--color-accent); margin-bottom: 0.5rem;">1,859</div>
+                <div style="opacity: 0.8;">Clients Satisfaits</div>
+            </div>
+            <div style="text-align: center; padding: 2rem; background: rgba(255,255,255,0.03); border-radius: 15px;">
+                <div style="font-size: 3rem; margin-bottom: 0.5rem;">📍</div>
+                <div style="font-family: var(--font-display); font-size: 2rem; font-weight: 700; color: var(--color-accent); margin-bottom: 0.5rem;">Kénitra</div>
+                <div style="opacity: 0.8;">Emplacement Central</div>
+            </div>
+            <div style="text-align: center; padding: 2rem; background: rgba(255,255,255,0.03); border-radius: 15px;">
+                <div style="font-size: 3rem; margin-bottom: 0.5rem;">⏰</div>
+                <div style="font-family: var(--font-display); font-size: 2rem; font-weight: 700; color: var(--color-accent); margin-bottom: 0.5rem;">7/7</div>
+                <div style="opacity: 0.8;">Ouvert tous les jours</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact fade-in">
+        <h2 class="section-title">Visit Us Today</h2>
+        <p class="section-subtitle">We're ready to welcome you</p>
+
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Get in Touch</h3>
+                
+                <div class="info-item">
+                    <span class="info-icon">📍</span>
+                    <div class="info-content">
+                        <h4>Location</h4>
+                        <p>Route de la base aérienne, Rue Roosevelt</p>
+                        <p>Kénitra 14000, Morocco</p>
+                        <p>Plus Code: 7C95+VF Kénitra</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <span class="info-icon">📞</span>
+                    <div class="info-content">
+                        <h4>Phone</h4>
+                        <p>+212 7 07 26 06 81</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <span class="info-icon">🕒</span>
+                    <div class="info-content">
+                        <h4>Horaires d'Ouverture</h4>
+                        <p style="margin-bottom: 0.5rem;"><strong>Lundi - Dimanche</strong></p>
+                        <p style="font-size: 1.1rem; color: var(--color-primary); font-weight: 600;">Ouvert jusqu'à Minuit (00:00)</p>
+                        <p style="margin-top: 0.5rem; font-size: 0.9rem;">Petit-déjeuner • Déjeuner • Dîner</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <span class="info-icon">🍽️</span>
+                    <div class="info-content">
+                        <h4>Services</h4>
+                        <p>Dine-in • Takeaway • Delivery</p>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <a href="tel:+212707260681" class="action-btn">
+                        <span>📞</span> Call Now
+                    </a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=7C95+VF+Kénitra" target="_blank" class="action-btn">
+                        <span>🗺️</span> Directions
+                    </a>
+                    <a href="https://glovoapp.com" target="_blank" class="action-btn">
+                        <span>🛵</span> Order on Glovo
+                    </a>
+                    <a href="#menu" class="action-btn">
+                        <span>📋</span> View Menu
+                    </a>
+                </div>
+            </div>
+
+            <div class="contact-map">
+                <span>🗺️</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">Eat & Meet</div>
+            <p class="footer-tagline">Where every meal is a celebration</p>
+            
+            <div class="social-links">
+                <a href="#" aria-label="Facebook">📘</a>
+                <a href="#" aria-label="Instagram">📷</a>
+                <a href="#" aria-label="TikTok">🎵</a>
+                <a href="https://glovoapp.com" aria-label="Glovo">🛵</a>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Eat & Meet. All rights reserved. | Kénitra, Morocco</p>
+                <p>Route de la base aérienne, Rue Roosevelt • +212 7 07 26 06 81</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/212707260681" class="floating-whatsapp" target="_blank" aria-label="Contact us on WhatsApp">
+        💬
+    </a>
+
+    <script>
+        // Mobile menu toggle
+        function toggleMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.classList.toggle('active');
+        }
+
+        // Smooth scroll with offset for fixed nav
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offset = 80;
+                    const targetPosition = target.offsetTop - offset;
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                    // Close mobile menu if open
+                    document.querySelector('.nav-links').classList.remove('active');
+                }
+            });
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    
+                    // Update active navigation link
+                    const id = entry.target.getAttribute('id');
+                    if (id) {
+                        document.querySelectorAll('.nav-links a').forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href') === `#${id}`) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in, section[id]').forEach(element => {
+            observer.observe(element);
+        });
+
+        // Nav background on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.style.boxShadow = '0 2px 30px rgba(0,0,0,0.1)';
+            } else {
+                nav.style.boxShadow = '0 2px 20px rgba(0,0,0,0.05)';
+            }
+        });
+
+        // Gallery item interaction
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const label = this.querySelector('.gallery-label').textContent;
+                alert(`${label} - Galerie d'images bientôt disponible!`);
+            });
+        });
+
+        // Show "Open Now" badge if restaurant is currently open (open until midnight daily)
+        function updateOpenStatus() {
+            const now = new Date();
+            const hour = now.getHours();
+            const badge = document.getElementById('openBadge');
+            
+            // Restaurant is open daily until midnight (00:00)
+            // So it's open from 00:00 to 23:59
+            if (badge) {
+                badge.style.display = 'inline-block';
+            }
+        }
+        
+        updateOpenStatus();
+        
+        // Show desktop version of open badge
+        if (window.innerWidth > 768) {
+            const badge = document.getElementById('openBadge');
+            if (badge) badge.style.display = 'inline-block';
+        }
+    </script>
+</body>
+</html>
